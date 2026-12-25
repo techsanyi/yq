@@ -32,17 +32,6 @@ Unit 6|What happens to Henry at the art show?|He wins first place.|He loses his 
  return {id:k+q,k,q,a,h,options:[a,b,c]}
 })
 all.push(...special)
-function pick(i){if(done)return;$('ans').value=round[pos].options[i];grade()}
-function choices(x){
- if(!x?.options)return
- const box=$('ans').parentElement
- $('ans').hidden=true;$('submit').hidden=true
- const list=document.createElement('div')
- list.style='display:grid;gap:10px;margin-bottom:16px'
- list.innerHTML=shuffle([0,1,2]).map((i,j)=>`<button type="button" style="text-align:left" onclick="pick(${i})">${'ABC'[j]}　${x.options[i]}</button>`).join('')
- box.before(list)
-}
-
 const vocab = [
 'forest 森林|be from 来自（be 开头）|come from 来自（come 开头）|build 建造|built build 的过去式|building 建筑物|hope 希望|summer 夏天|garden 花园|lake 湖|its 它的|people 人们|design 设计|sea 海|place 地方|show 演出|nation 国家（n 开头）|national 国家的|nature 大自然|natural 自然的|wild 野生的|climb 攀爬|hill 小山|special 特别的|centre 中心|take 带走，拿|where 在哪里|any 任何|try 尝试|sure 当然',
 'great 伟大的|now 现在|amazing 令人惊讶的|amaze 使惊讶（动词）|there is 某地有（后接单数）|there are 某地有（后接复数）|other 其他的|royal 皇家的|live 居住|guard 卫兵|in red 穿着红衣服|their 他们的|girl 女孩|colour 颜色|colourful 多彩的|clothes 衣服|world 世界|look like 看起来像|France 法国|the UK 英国（缩写，带冠词）|classmate 同班同学|be famous for 因……而著名（be 开头）|there 那里|here 这里|first 首先|then 然后|finally 最后（f 开头）'

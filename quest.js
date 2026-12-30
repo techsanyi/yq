@@ -7,17 +7,19 @@ const order=PAPERS.flatMap(p=>[...(p.weak||[]),...(p.watch||[])]).map(x=>x.s).fi
 const lv=s=>db.sk[s]?.lv||0,got=s=>lv(s)>=FULL
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
 const hp=s=>`<span class=hp aria-label="剩余血量 ${Math.max(0,FULL-lv(s))}">${'♥'.repeat(Math.max(0,FULL-lv(s)))}<s>${'♥'.repeat(Math.min(FULL,lv(s)))}</s></span>`
-function make(s,seed){const R=rng(s+seed),x=SK[s].gen(R);return{...x,options:x.options&&(x.options.length>2?R.mix(x.options):x.options),skill:s,seed,k:'打怪 · '+SK[s].topic,id:'#'+s+seed,num:!x.options}}
+function make(s,seed){const R=rng(s+seed),x=SK[s].gen(R);return{...x,options:x.options&&(x.options.length>2?R.mix(x.options):x.options),skill:s,seed,k:'打怪 · '+SK[s].topic,id:'#'+s+seed,num:x.num??!x.options}}
 function several(s,n,seed){const o=[];for(let i=0;o.length<n&&i<60;i++){const x=make(s,seed+'-'+i);if(!o.some(y=>y.q===x.q))o.push(x)}return o}
-// 每天 10 题：错题怪 5 + 数学保鲜 1 + 英语 3 + 语文 1；当天固定，第二天换新
+// 每天 10 题：数学怪 4 + 数学保鲜 1 + 英语怪 3 + 英语题库 1 + 语文 1；当天固定，第二天换新
+const PLAN=2
 function plan(){const t=ymd(),R=rng('day'+t)
  const due=s=>(db.sk[s]?.due||'')<=t
- const pickS=R.mix(SID).sort((a,b)=>(due(b)-due(a))||(lv(a)-lv(b))||(hot(b)-hot(a))).slice(0,5)
+ const beasts=(sub,n)=>R.mix(SID.filter(s=>SK[s].subject===sub)).sort((a,b)=>(due(b)-due(a))||(lv(a)-lv(b))||(hot(b)-hot(a))).slice(0,n)
+ const pickS=[...beasts('数学',4),...beasts('英语',3)]
  const take=(pool,n)=>{const m=R.mix(pool.filter(x=>db.miss.includes(x.id)&&db.re[x.id]?.d!==t)),u=R.mix(pool.filter(x=>!db.ok.includes(x.id)&&!db.miss.includes(x.id))),o=R.mix(pool.filter(x=>db.ok.includes(x.id)));return[...m,...u,...o].slice(0,n)}
- const eng=all.filter(x=>groups[1].includes(x.k)||special.includes(x)||focusSet.includes(x))
- return R.mix([...pickS.map(s=>({s,seed:t})),...take(all.filter(x=>groups[3].includes(x.k)),1).map(x=>({id:x.id})),...take(eng,3).map(x=>({id:x.id})),...take(all.filter(x=>groups[2].includes(x.k)),1).map(x=>({id:x.id}))])}
+ const eng=all.filter(x=>groups[1].includes(x.k)||special.includes(x)||focusSet.includes(x)||x.pool==='en')
+ return R.mix([...pickS.map(s=>({s,seed:t})),...take(all.filter(x=>groups[3].includes(x.k)),1).map(x=>({id:x.id})),...take(eng,1).map(x=>({id:x.id})),...take(all.filter(x=>groups[2].includes(x.k)),1).map(x=>({id:x.id}))])}
 const hot=s=>PAPERS.some(p=>(p.weak||[]).some(w=>w.s===s&&w.hot))?1:0
-function daily(){const t=ymd();if(db.day?.d!==t){db.day={d:t,list:plan(),n:0,ok:0};save()}return db.day}
+function daily(){const t=ymd();if(db.day?.d!==t||db.day.v!==PLAN&&!db.day.n){db.day={d:t,v:PLAN,list:plan(),n:0,ok:0};save()}return db.day}
 const real=x=>x.s?make(x.s,x.seed):all.find(y=>y.id===x.id)
 let isDaily=false
 function mix(){const d=daily();round=d.list.map(real).filter(Boolean);if(d.n>=round.length)return bonus();isDaily=true;pos=d.n;score=d.ok;draw()}
@@ -44,14 +46,14 @@ function answer(v,skip=false){if(done)return;const x=round[pos],s=String(v??'').
  if($('ans'))$('ans').readOnly=true;document.querySelector('form').hidden=true
  $('feedback').innerHTML=`<div class="fb ${ok?'y':'n'}"><strong>${ok?'答对了！':'正确答案是 '+esc(x.a)}</strong><p style="margin:6px 0 0">${esc(x.h||'')}</p>${x.skill&&!ok?`<p style="margin:6px 0 0">口诀：${SK[x.skill].chant}</p>`:''}</div><button class=go id=next onclick="pos++;draw()">${pos+1===round.length?'查看成绩':'下一题'}</button>`;$('next').focus()}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-const zoo=()=>`<div class=zoo>${[...SID].sort((a,b)=>lv(a)-lv(b)).map(s=>`<button onclick="beastPage('${s}')">${mon(s,got(s)?'got':'')}${SK[s].name}${got(s)?'<span class=hp style="color:#14733f">已收服</span>':hp(s)}</button>`).join('')}</div>`
+const zoo=()=>[...new Set(SID.map(s=>SK[s].subject))].map(sub=>`<h3 style="margin:18px 0 0">${sub}</h3><div class=zoo>${SID.filter(s=>SK[s].subject===sub).sort((a,b)=>lv(a)-lv(b)).map(s=>`<button onclick="beastPage('${s}')">${mon(s,got(s)?'got':'')}${SK[s].name}${got(s)?'<span class=hp style="color:#14733f">已收服</span>':hp(s)}</button>`).join('')}</div>`).join('')
 function todayTop(){const d=daily(),n=d.list.length
  return `<article><h2>怪物图鉴 · 已收服 ${SID.filter(got).length} / ${SID.length}</h2><p>每只怪有 3 格血。一天答对它的题，掉 1 格；答错，它会回血。三个不同的日子都打赢，才算收服。</p>${zoo()}</article>`}
-const heroText=()=>{const d=daily(),n=d.list.length;return d.n>=n?['今日闯关完成！',`答对 ${d.ok} / ${n} 题，明天换新题`,'加练 5 题']:d.n?[`继续闯关，还剩 ${n-d.n} 题`,'答到哪里，都替你记着','继续']:['今日闯关 10 题','数学 6 题　英语 3 题　语文 1 题，答错过的先出场','开始闯关']}
+const heroText=()=>{const d=daily(),n=d.list.length;return d.n>=n?['今日闯关完成！',`答对 ${d.ok} / ${n} 题，明天换新题`,'加练 5 题']:d.n?[`继续闯关，还剩 ${n-d.n} 题`,'答到哪里，都替你记着','继续']:['今日闯关 10 题','数学 5 题　英语 4 题　语文 1 题，答错过的先出场','开始闯关']}
 function beast(s,w){const m=SK[s];return `<article class=beast style="--c:${m.color}"><div class=bh>${mon(s,got(s)?'got':'')}<div><h2>${m.name}</h2><p>${m.topic}</p>${got(s)?'<span class=hp style="color:#14733f">已收服</span>':hp(s)}</div></div>${w?`<span class="tag ${w.hot?'hot':''}">${w.no} · ${w.tag}</span><dl class=vs><dt>你写的</dt><dd class=bad>${w.mine}</dd><dt>应该是</dt><dd class=good>${w.right}</dd><dt>怎么中招的</dt><dd>${w.why}</dd></dl>`:''}<p>${m.story}</p><div class=toy id="toy-${s}"></div><p class=chant>口诀：${m.chant}</p><h3>一步一步打败它</h3><ol>${m.steps.map(x=>`<li>${x}</li>`).join('')}</ol><button class=go onclick="fight('${s}')">打它 3 题</button></article>`}
 const toys=()=>document.querySelectorAll('.toy').forEach(e=>TOY[e.id.slice(4)]?.(e))
 function beastPage(s){let w;for(const p of PAPERS){w=(p.weak||[]).find(x=>x.s===s);if(w)break}$('app').innerHTML=`<button onclick="page(current)">返回</button>`+beast(s,w);toys();scrollTo(0,0)}
-function paper(id){const p=PAPERS.find(x=>x.id===id);if(!p||!p.weak)return page(1);current=1;nav();$('app').innerHTML=`<button onclick="page(1)">全部试卷</button><article><small>${p.date}　${p.subject}</small><h1>${p.title}</h1><p>${p.sum}</p><div class=row><button class=go onclick="start([...new Set(PAPERS.find(x=>x.id==='${id}').weak.map(w=>w.s))].map(s=>make(s,ymd()+Date.now())))">每只怪打 1 题</button><button onclick="document.getElementById('good').scrollIntoView({behavior:'smooth'})">看看我已经会的</button></div></article><h2 style="margin:26px 4px 4px">易错的 ${p.weak.length} 只怪</h2>${p.weak.map(w=>beast(w.s,w)).join('')}<h2 style="margin:26px 4px 4px">最后做对了，但有点晃</h2><article>${p.watch.map(w=>`<p><strong style="font-size:17px">${w.no}</strong>　${w.text}</p>`).join('')}</article>${p.watch.filter(w=>w.s).map(w=>beast(w.s)).join('')}<article id=good><h2>你已经掌握的本领</h2><p>这些题这次都做对了。每天还会抽一道来保鲜。</p><div class=good7>${p.strong.map(([a,b,c])=>`<div><b>${a}</b>${b}<br><small>${c}</small></div>`).join('')}</div></article>`
+function paper(id){const p=PAPERS.find(x=>x.id===id);if(!p||!p.weak)return page(1);current=1;nav();$('app').innerHTML=`<button onclick="page(1)">全部试卷</button><article><small>${p.date}　${p.subject}</small><h1>${p.title}</h1><p>${p.sum}</p><div class=row><button class=go onclick="start([...new Set(PAPERS.find(x=>x.id==='${id}').weak.map(w=>w.s))].map(s=>make(s,ymd()+Date.now())))">每只怪打 1 题</button><button onclick="document.getElementById('good').scrollIntoView({behavior:'smooth'})">看看我已经会的</button></div></article><h2 style="margin:26px 4px 4px">易错的 ${p.weak.length} 只怪</h2>${p.weak.map(w=>beast(w.s,w)).join('')}<h2 style="margin:26px 4px 4px">最后做对了，但有点晃</h2><article>${p.watch.map(w=>`<p><strong style="font-size:17px">${w.no}</strong>　${w.text}</p>`).join('')}</article>${p.watch.filter(w=>w.s).map(w=>beast(w.s)).join('')}${p.notes?`<article><h2>这张卷子的知识点</h2>${p.notes.map(([a,b])=>`<details open><summary>${a}</summary><p style="margin:6px 0 0">${b}</p></details>`).join('')}</article>`:''}<article id=good><h2>你已经掌握的本领</h2><p>这些题这次都做对了。每天还会抽一道来保鲜。</p><div class=good7>${p.strong.map(([a,b,c])=>`<div><b>${a}</b>${b}<br><small>${c}</small></div>`).join('')}</div></article>`
  toys();history.replaceState(null,'','#'+id);scrollTo(0,0)}
 function papersPage(){return `<h1>试卷分析</h1><p>每套卷子一份档案，新的在最前面。</p>`+PAPERS.map(p=>`<article><small>${p.date}　${p.subject}</small><h2>${p.title}</h2><p>${p.sum}</p>${p.weak?`<button class=go onclick="paper('${p.id}')">打开分析</button>`:`<button class=go onclick="start(${p.link}.slice(0,16))">重练错题与变式</button>`}</article>`).join('')}
 function bookPage(){const w=wrong(),ps=PAPERS.flatMap(p=>(p.weak||[]).map(x=>({...x,p})));const days=Object.keys(db.log).sort().slice(-7)

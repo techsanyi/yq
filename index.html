@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>期末加油站 · 五年级上册</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:22px;background:#f5f7fc;color:#192c51;font:16px/1.65 system-ui}header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:22px}strong{font-size:21px}button,a,input,textarea{font:inherit;border:none;border-radius:13px;padding:11px 16px;color:inherit;background:white}button,a{cursor:pointer;font-weight:600;text-decoration:none}button:hover,a:hover{box-shadow:0 0 0 2px #6c83db}nav button{background:none;padding:8px 13px}.on,.go{background:#334fcb;color:white}section,article{background:white;border-radius:22px;padding:24px;margin:14px 0;box-shadow:0 4px 18px #23396008}section{background:#233eae;color:white;position:relative;overflow:hidden;padding:32px}section button{color:#213eae}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(26px,4vw,39px)}.art{position:absolute;right:3%;top:0;height:100%;width:34%}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:16px 0}.grid button{text-align:left;padding:21px;border-radius:20px;background:#dceaff}.grid button:nth-child(3n+2){background:#ffe6d8}.grid button:nth-child(3n){background:#d6f3e9}small{font-size:14px;font-weight:500}b{display:block;font-size:22px;margin:6px 0}label{display:block;padding:10px 0;border-bottom:1px solid #eef1fa}input[type=checkbox]{width:20px;height:20px;vertical-align:middle;accent-color:#3455d2}label:has(:checked){color:#547268;text-decoration:line-through}input:not([type=checkbox]),textarea,article button:not(.go),article a{background:#eff3fb;max-width:100%}textarea{width:100%;min-height:110px}progress{width:100%;accent-color:#365bd5}footer{text-align:center;color:#596989;margin:30px}#feedback{margin:16px 0;color:#243f97}details{margin:12px 0}summary{cursor:pointer;font-weight:bold}@media(max-width:720px){body{padding:13px}.grid{grid-template-columns:1fr;gap:8px}.grid button{padding:13px 18px}.art{display:none}nav{gap:1px}nav button{padding:7px 9px}section,article{padding:19px}b{font-size:20px}}
-.verse{border-top:5px solid #208477;background:linear-gradient(135deg,#e6f7f1,white)}.stanza button{display:block;background:transparent;font:600 1.4rem/1.8 STKaiti,KaiTi,serif;text-align:left;padding:5px 8px;margin:4px 0;max-width:100%}.stanza .covered{color:transparent;background:#d3e5df}.stanza{margin-bottom:20px}.ink,.cue{padding:8px 12px;margin:3px;border-radius:9px;background:#e1f1eb}.ink[aria-pressed=true],mark{background:#ffd0b7;color:#84231b}.ink{font-size:22px}#pform,#paperBox,.verse h3{margin:15px 0}#pinput{width:min(100%,450px);margin:4px 5px 4px 0}#presult{overflow-wrap:anywhere}</style><link rel="stylesheet" href="quest.css?v=20261230">
+.verse{border-top:5px solid #208477;background:linear-gradient(135deg,#e6f7f1,white)}.stanza button{display:block;background:transparent;font:600 1.4rem/1.8 STKaiti,KaiTi,serif;text-align:left;padding:5px 8px;margin:4px 0;max-width:100%}.stanza .covered{color:transparent;background:#d3e5df}.stanza{margin-bottom:20px}.ink,.cue{padding:8px 12px;margin:3px;border-radius:9px;background:#e1f1eb}.ink[aria-pressed=true],mark{background:#ffd0b7;color:#84231b}.ink{font-size:22px}#pform,#paperBox,.verse h3{margin:15px 0}#pinput{width:min(100%,450px);margin:4px 5px 4px 0}#presult{overflow-wrap:anywhere}.zoo button.captured,article.beast.captured{background:#e5f5e9}.zoo button.captured span:last-child{display:block;color:#17633a}details[name=skill-groups]{margin-left:12px}details .row{margin-top:9px}</style><link rel="stylesheet" href="quest.css?v=20261230">
 <header><strong>⛺ 期末加油站</strong><nav id="nav"></nav></header><main id="app"></main><footer>五年级上册　·　进度保存在当前浏览器</footer>
 <script>
 const $=id=>document.getElementById(id), db=JSON.parse(localStorage.getItem('winter5')||'{"miss":[],"ok":[]}'),save=()=>localStorage.setItem('winter5',JSON.stringify(db))
@@ -46,7 +46,7 @@ const topics29=[
 ['sticks29','共边小木怪','找出每次多几根',16,'4n＋n（已订正）','4n＋1','第一个梯形用 5 根，此后共用一条边，每次只多 4 根。5＋4×(n−1)＝4n＋1。','先摆第一个，后面只加 n−1 次。',R=>{let n=R.i(5,25);return [`小棒数依次是 5、9、13、17……每次多 4 根。第 ${n} 个图形用几根？`,4*n+1,`5＋4×${n-1}＝${4*n+1}。也可用 4n＋1。`]}],
 ['base29','错配底边怪','判断高对应哪条底',25,'42 平方厘米','30 平方厘米','两边长 7 和 5，高为 6。若底是 7，斜边只有 5，高不可能达到 6。因此只能选底 5。','高不能超过与底相邻的边长。',R=>{let a=R.i(3,8),h=a+R.i(1,3),b=h+R.i(1,4);return [`平行四边形的两条邻边长 ${a} 和 ${b} 厘米，其中一条高为 ${h} 厘米。面积是多少平方厘米？`,a*h,`高 ${h} 比 ${a} 长，不能以 ${b} 为底。用 ${a}×${h}。`]}],
 ['field29','果园面积怪','梯形面积与公顷',26,'24000 平方米，2.4 公顷','12000 平方米，1.2 公顷','上下底相加乘高，算出的是两个一样的梯形拼成的面积。原来的一个要除以 2。','先除以 2，再除以 10000。',R=>{let a=R.i(5,14)*10,b=a+R.i(2,9)*10,h=R.i(4,12)*10,z=(a+b)*h/2;return [`梯形果园上底 ${a} 米，下底 ${b} 米，高 ${h} 米。面积是多少公顷？`,z/10000,`（${a}＋${b}）×${h}÷2＝${z} 平方米，1 公顷＝10000 平方米。`]}],
-['fruit29','小数验算怪','买两种水果求单价',28,'10.78 元','10.75 元','香蕉花了 3.5×4.8＝16.8 元。梨花了 42.6−16.8＝25.8 元。25.8÷2.4＝10.75。','减去已知总价，除以重量，乘回去检查。',R=>{let a=R.i(2,8)/2,b=R.i(21,58)/10,w=R.i(12,35)/10,c=R.i(15,49)/4,z=nn(a*b+w*c);return [`买 ${a} 千克香蕉和 ${w} 千克梨共花 ${z} 元。香蕉每千克 ${b} 元，梨每千克多少元？`,c,`香蕉花 ${nn(a*b)} 元，余下 ${nn(w*c)} 元除以 ${w}，再用单价乘重量验算。`]}]]
+['fruit29','小数验算怪','买两种水果求单价',28,'10.78 元','10.75 元','香蕉花了 3.5×4.8＝16.8 元。梨花了 42.6−16.8＝25.8 元。25.8÷2.4＝10.75。','减去已知总价，除以重量，乘回去检查。',R=>{let a=R.i(2,8)/2,b=R.i(21,58)/10,w=R.i(12,35)/10,c=R.i(38,122)/10,z=nn(a*b+w*c);return [`买 ${a} 千克香蕉和 ${w} 千克梨共花 ${z} 元。香蕉每千克 ${b} 元，梨每千克多少元？`,c,`香蕉花 ${nn(a*b)} 元，余下 ${nn(w*c)} 元除以 ${w}，再用单价乘重量验算。`]}]]
 for(const [id,name,topic,no,mine,right,why,chant,gen] of topics29){
  SK[id]={subject:'数学',name,topic,color:['#ef9c69','#55c4b3','#bca2e8'][no%3],ear:no%4,story:why,chant,steps:[chant,'把数字代回原题，检查大小和单位。'],gen(R){const [q,a,h]=gen(R);return {q,a:nn(a),h}}}
 }
@@ -65,4 +65,105 @@ const quiz29=[
 all.push(...quiz29)
 PAPERS.unshift({id:'math1229',date:'2026-12-29',subject:'数学',title:'五年级上册 · 期末练习 2',sum:'先做 10 题，重点检查底和高、面积换算、小棒规律与小数除法。<br><button class=go onclick="start(quiz29)">原卷重点 10 题</button>',weak:topics29.map(([s,name,topic,no,mine,right,why])=>({s,no:'第 '+no+' 题',tag:'重点复习',mine,right,why,hot:1})),watch:[{no:'第 17 题 · 水费核对',text:'按表格复算，967.9−931.7＝36.2 立方米。前 12 立方米 24 元，超出部分每立方米 3 元，共 96.6 元。卷面有扣分标记，暂不计错。'}],strong:[['计算','口算、竖式、简算','第 1 至 5 题'],['组合面积','墙面加屋顶再减窗户','第 29 题'],['图形运动','轴对称、旋转、平移','第 30 题']]})
 </script>
-<script src="english.js?v=20261230"></script><script src="quest.js?v=20261230"></script><script src="poetry.js?v=1226"></script><script>PAPERS.some(p=>p.weak&&"#"+p.id===location.hash)?paper(location.hash.slice(1)):page(0)</script></html>
+<script src="english.js?v=20261230"></script><script>
+// 闯关引擎：每日出题、掌握程度、错题本、试卷分析页
+const SID=Object.keys(SK),GAP=[1,1,2,4,7,14],FULL=3
+const ymd=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`
+const plus=(n)=>{const d=new Date();d.setDate(d.getDate()+n);return ymd(d)}
+db.sk=db.sk||{};db.re=db.re||{};db.log=db.log||{};db.bad=db.bad||[]
+const order=PAPERS.flatMap(p=>[...(p.weak||[]),...(p.watch||[])]).map(x=>x.s).filter(Boolean)
+const lv=s=>db.sk[s]?.lv||0,got=s=>lv(s)>=FULL
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
+const hp=s=>`<span class=hp aria-label="剩余血量 ${Math.max(0,FULL-lv(s))}">${'♥'.repeat(Math.max(0,FULL-lv(s)))}<s>${'♥'.repeat(Math.min(FULL,lv(s)))}</s></span>`
+function make(s,seed){const R=rng(s+seed),x=SK[s].gen(R);return{...x,options:x.options&&(x.options.length>2?R.mix(x.options):x.options),skill:s,seed,k:'打怪 · '+SK[s].topic,id:'#'+s+seed,num:x.num??!x.options}}
+function several(s,n,seed){const o=[];for(let i=0;o.length<n&&i<60;i++){const x=make(s,seed+'-'+i);if(!o.some(y=>y.q===x.q))o.push(x)}return o}
+// 每天 10 题：数学怪 4 + 数学保鲜 1 + 英语怪 3 + 英语题库 1 + 语文 1；当天固定，第二天换新
+const PLAN=2
+function plan(){const t=ymd(),R=rng('day'+t)
+ const due=s=>(db.sk[s]?.due||'')<=t
+ const beasts=(sub,n)=>R.mix(SID.filter(s=>SK[s].subject===sub)).sort((a,b)=>(due(b)-due(a))||(lv(a)-lv(b))||(hot(b)-hot(a))).slice(0,n)
+ const pickS=[...beasts('数学',4),...beasts('英语',3)]
+ const take=(pool,n)=>{const m=R.mix(pool.filter(x=>db.miss.includes(x.id)&&db.re[x.id]?.d!==t)),u=R.mix(pool.filter(x=>!db.ok.includes(x.id)&&!db.miss.includes(x.id))),o=R.mix(pool.filter(x=>db.ok.includes(x.id)));return[...m,...u,...o].slice(0,n)}
+ const eng=all.filter(x=>groups[1].includes(x.k)||special.includes(x)||focusSet.includes(x)||x.pool==='en')
+ return R.mix([...pickS.map(s=>({s,seed:t})),...take(all.filter(x=>groups[3].includes(x.k)),1).map(x=>({id:x.id})),...take(eng,1).map(x=>({id:x.id})),...take(all.filter(x=>groups[2].includes(x.k)),1).map(x=>({id:x.id}))])}
+const hot=s=>PAPERS.some(p=>(p.weak||[]).some(w=>w.s===s&&w.hot))?1:0
+function daily(){const t=ymd();if(db.day?.d!==t||db.day.v!==PLAN&&!db.day.n){db.day={d:t,v:PLAN,list:plan(),n:0,ok:0};save()}return db.day}
+const real=x=>x.s?make(x.s,x.seed):all.find(y=>y.id===x.id)
+let isDaily=false, challenge=null
+let showPracticeCharacter=false
+function mix(){challenge=null;const d=daily();round=d.list.map(real).filter(Boolean);if(d.n>=round.length)return bonus();isDaily=true;pos=d.n;score=d.ok;draw()}
+function bonus(){const seed=ymd()+'+'+Date.now(),s=[...SID].sort((a,b)=>lv(a)-lv(b)).slice(0,5);start(s.map(x=>make(x,seed)))}
+function start(a){challenge=null;isDaily=false;round=shuffle([...a]);pos=score=0;draw()}
+function fight(skill){
+ const questions=several(skill,3,ymd()+'f'+Date.now())
+ while(questions.length<3)questions.push(make(skill,ymd()+Date.now()+questions.length))
+ challenge={skill,date:ymd(),total:3}
+ isDaily=false;round=questions;pos=score=0;draw()
+}
+function markSkill(skill,ok){
+ const record=db.sk[skill]||{lv:0,r:0,w:0}
+ if(ok)record.r++;else record.w++
+ db.sk[skill]=record
+ if(!challenge||challenge.skill!==skill||challenge.date!==ymd())return
+ if(pos+1!==challenge.total||score!==challenge.total||record.win===ymd())return
+ record.win=ymd()
+ record.lv=Math.min(5,record.lv+1)
+ record.due=plus(GAP[record.lv])
+}
+function challengeResult(){
+ if(!challenge)return '<p>混合练习完成。到图鉴任选一类，连续答对三题可扣一格。</p>'
+ const {skill}=challenge
+ const button=`<button class=go onclick="beastPage('${skill}')">复习讲解</button><button onclick="fight('${skill}')">今天再练一组</button>`
+ return `<p>${score===round.length?'这组全对！':'这组有错题，血量保留。' } ${got(skill)?'✓ 已收服':'剩 '+(FULL-lv(skill))+' 格血'}</p><div class=row>${button}</div>`
+}
+function markItem(x,ok){const t=ymd();if(!ok){db.ok=db.ok.filter(i=>i!==x.id);if(!db.miss.includes(x.id))db.miss.push(x.id);db.re[x.id]={c:0,d:t};return}
+ if(db.miss.includes(x.id)){const r=db.re[x.id]||{c:0};if(r.d!==t){r.c++;r.d=t}db.re[x.id]=r;if(r.c<2)return;db.miss=db.miss.filter(i=>i!==x.id);delete db.re[x.id]}
+ if(!db.ok.includes(x.id))db.ok.push(x.id)}
+function draw(){done=false;const x=round[pos];location.hash='';if(!x){$('app').innerHTML=`<button onclick="page(current)">返回</button><article><h1>答对 ${score} / ${round.length} 题</h1>${challengeResult()}<div class=row><button class=go onclick="page(0)">看看怪物血量</button><button onclick="bonus()">加练 5 题</button><button onclick="page(5)">错题本</button></div></article>`;scrollTo(0,0);return}
+ const mc=!!x.options,num=x.num||['计算','填空','解决问题'].includes(x.k)
+ $('app').innerHTML=`<button onclick="page(current)">返回</button><article><small>${x.k}　·　第 ${pos+1} / ${round.length} 题</small><progress value="${pos}" max="${round.length}"></progress><h2>${esc(x.q)}</h2>${challenge?`<details ${showPracticeCharacter?'open':''} ontoggle="showPracticeCharacter=this.open"><summary>显示角色</summary>${mon(challenge.skill)}</details>`:''}${mc?`<div class=opts>${x.options.map((o,i)=>`<button type=button onclick="answer(round[pos].options[${i}])">${'ABCD'[i]}　${esc(o)}</button>`).join('')}</div>`:''}<form onsubmit="answer($('ans')?.value);return false"><div class=row>${mc?'':`<input id=ans ${num?'inputmode=decimal':''} placeholder="${num?'只填数字':x.k==='判断'?'填对或错':'输入答案'}" autocomplete=off autocapitalize=off spellcheck=false aria-label="答案"><button class=go>核对</button>`}<button type=button id=skip onclick="answer('',true)">还不会</button></div></form><div id=feedback role=status></div></article>`
+ $('ans')?.focus();scrollTo(0,0)}
+function answer(v,skip=false){if(done)return;const x=round[pos],s=String(v??'').trim().replace(/\s+/g,' ');if(!s&&!skip)return
+ const num=x.num||['计算','填空','解决问题'].includes(x.k),m=s.match(/^(\d+(?:\.\d+)?)\s*[^\d.]*$/)
+ const ok=!skip&&(s===x.a||x.variants?.includes(s)||x.a==='Ms.'&&s==='Ms'||x.k==='选择'&&s.toUpperCase()===x.a||num&&m&&+m[1]===+x.a)
+ done=true;if(ok)score++
+ if(x.skill){markSkill(x.skill,ok);if(!ok){db.bad.unshift({s:x.skill,q:x.q,a:x.a,h:x.h,mine:s||'还不会',d:ymd()});db.bad.length=Math.min(db.bad.length,60)}}else markItem(x,ok)
+ const l=db.log[ymd()]=db.log[ymd()]||{r:0,w:0};ok?l.r++:l.w++
+ if(isDaily){db.day.n=pos+1;db.day.ok=score}save()
+ document.querySelectorAll('.opts button').forEach((b,i)=>{b.disabled=true;if(x.options[i]===x.a)b.className='y';else if(x.options[i]===s)b.className='n'})
+ if($('ans'))$('ans').readOnly=true;document.querySelector('form').hidden=true
+ $('feedback').innerHTML=`<div class="fb ${ok?'y':'n'}"><strong>${ok?'答对了！':'正确答案是 '+esc(x.a)}</strong><p style="margin:6px 0 0">${esc(x.h||'')}</p>${x.skill&&!ok?`<p style="margin:6px 0 0">口诀：${SK[x.skill].chant}</p>`:''}</div><button class=go id=next onclick="pos++;draw()">${pos+1===round.length?'查看成绩':'下一题'}</button>`;$('next').focus()}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function category(skill){
+ const topic=SK[skill].topic
+ if(SK[skill].subject==='英语')return '英语 · 专项错题'
+ if(/公顷|梯形|阴影|面积|底|边长|周长|图形/.test(topic))return '图形与面积'
+ if(/规律|字母|小棒/.test(topic))return '规律与表达'
+ if(/单价|计费|进一|去尾/.test(topic))return '生活应用'
+ return '小数与数感'
+}
+function todayTop(){
+ daily()
+ const waiting=SID.filter(skill=>!got(skill))
+ const captured=SID.filter(got)
+ const groups=[...new Set(waiting.map(category))]
+ const groupButtons=groups.map((name,i)=>`<details name="skill-groups" ${i===0?'open':''}><summary>${name}</summary><div class=row>${waiting.filter(skill=>category(skill)===name).map(skill=>`<button onclick="beastPage('${skill}')">${SK[skill].topic} · 剩 ${FULL-lv(skill)} 格</button>`).join('')}</div></details>`).join('')
+ return `<article><h2>知识点图鉴 · 已收服 ${captured.length} / ${SID.length}</h2><p>同一类三题全对，今天扣一格。答错后可以当天再练。</p><details><summary>查看待练知识点</summary>${groupButtons||'<p>全部收服啦！</p>'}</details><details><summary>查看已收服 · ${captured.length} 项</summary><div class="zoo">${captured.map(skill=>`<button class=captured onclick="beastPage('${skill}')">${mon(skill,'got')}${SK[skill].name}<span>✓ 已收服</span></button>`).join('')}</div></details></article>`
+}
+const heroText=()=>{const d=daily(),n=d.list.length;return d.n>=n?['今日闯关完成！',`答对 ${d.ok} / ${n} 题，明天换新题`,'加练 5 题']:d.n?[`继续闯关，还剩 ${n-d.n} 题`,'答到哪里，都替你记着','继续']:['今日闯关 10 题','数学 5 题　英语 4 题　语文 1 题，答错过的先出场','开始闯关']}
+function beast(s,w){const m=SK[s];return `<article class="beast ${got(s)?'captured':''}" style="--c:${m.color}"><div class=bh>${mon(s,got(s)?'got':'')}<div><h2>${m.name}</h2><p>${m.topic}</p>${got(s)?'<span class=hp style="color:#14733f">✓ 已收服</span>':hp(s)}</div></div>${w?`<span class="tag ${w.hot?'hot':''}">${w.no} · ${w.tag}</span><dl class=vs><dt>你写的</dt><dd class=bad>${w.mine}</dd><dt>应该是</dt><dd class=good>${w.right}</dd><dt>怎么中招的</dt><dd>${w.why}</dd></dl>`:''}<p>${m.story}</p><div class=toy id="toy-${s}"></div><p class=chant>口诀：${m.chant}</p><h3>一步一步打败它</h3><ol>${m.steps.map(x=>`<li>${x}</li>`).join('')}</ol><button class=go onclick="fight('${s}')">打它 3 题</button></article>`}
+const toys=()=>document.querySelectorAll('.toy').forEach(e=>TOY[e.id.slice(4)]?.(e))
+function beastPage(s){let w;for(const p of PAPERS){w=(p.weak||[]).find(x=>x.s===s);if(w)break}$('app').innerHTML=`<button onclick="page(current)">返回</button>`+beast(s,w);toys();scrollTo(0,0)}
+function paper(id){const p=PAPERS.find(x=>x.id===id);if(!p||!p.weak)return page(1);current=1;nav();$('app').innerHTML=`<button onclick="page(1)">全部试卷</button><article><small>${p.date}　${p.subject}</small><h1>${p.title}</h1><p>${p.sum}</p><div class=row><button class=go onclick="start([...new Set(PAPERS.find(x=>x.id==='${id}').weak.map(w=>w.s))].map(s=>make(s,ymd()+Date.now())))">混合热身 · 每类 1 题</button><button onclick="document.getElementById('good').scrollIntoView({behavior:'smooth'})">看看我已经会的</button></div></article><h2 style="margin:26px 4px 4px">易错的 ${p.weak.length} 只怪</h2>${p.weak.map(w=>`<details><summary>${w.no} · ${SK[w.s].topic}</summary>${beast(w.s,w)}</details>`).join('')}<h2 style="margin:26px 4px 4px">最后做对了，但有点晃</h2><article>${p.watch.map(w=>`<p><strong style="font-size:17px">${w.no}</strong>　${w.text}</p>`).join('')}</article>${p.watch.filter(w=>w.s).map(w=>beast(w.s)).join('')}<article id=good><h2>你已经掌握的本领</h2><p>这些题这次都做对了。每天还会抽一道来保鲜。</p><div class=good7>${p.strong.map(([a,b,c])=>`<div><b>${a}</b>${b}<br><small>${c}</small></div>`).join('')}</div></article>`
+ toys();history.replaceState(null,'','#'+id);scrollTo(0,0)}
+function papersPage(){return `<h1>试卷分析</h1><p>每套卷子一份档案，新的在最前面。</p>`+PAPERS.map(p=>`<article><small>${p.date}　${p.subject}</small><h2>${p.title}</h2><p>${p.sum}</p>${p.weak?`<button class=go onclick="paper('${p.id}')">打开分析</button>`:`<button class=go onclick="start(${p.link}.slice(0,16))">重练错题与变式</button>`}</article>`).join('')}
+function bookPage(){const w=wrong(),ps=PAPERS.flatMap(p=>(p.weak||[]).map(x=>({...x,p})));const days=Object.keys(db.log).sort().slice(-7)
+ return `<h1>错题本</h1><article><h2>试卷错题 · ${ps.filter(x=>!got(x.s)).length} 道还没收服</h2>${ps.map(x=>`<details><summary>${got(x.s)?'已收服　':''}${x.p.date.slice(5)} ${x.p.subject} ${x.no} · ${SK[x.s].topic}</summary><p>写成 ${x.mine}，应该是 ${x.right}。${x.why}</p><button onclick="beastPage('${x.s}')">看讲解</button> <button class=go onclick="fight('${x.s}')">练 3 题</button></details>`).join('')}</article>
+<article><h2>单词、语法和语文 · ${w.length} 题</h2><p>在两个不同的日子都答对，才会移出。</p>${w.length?`<button class=go onclick="start(wrong().slice(0,15))">重练${w.length>15?'前 15 题':'全部'}</button>`+w.map(x=>`<details><summary>${x.k} · ${esc(x.q)}${db.re[x.id]?.c?'（再答对 1 天）':''}</summary>${esc(x.a)}　${esc(x.h||'')}</details>`).join(''):'<p>目前没有错题。</p>'}</article>
+<article><h2>闯关时答错的题 · 最近 ${Math.min(db.bad.length,20)} 道</h2>${db.bad.slice(0,20).map(x=>`<details><summary>${x.d.slice(5)} · ${esc(x.q)}</summary><p>写成 ${esc(x.mine)}，应该是 ${esc(x.a)}。${esc(x.h)}</p></details>`).join('')||'<p>还没有。</p>'}</article>
+<article><h2>给家长</h2><p>${days.length?days.map(d=>`${d.slice(5)} 对 ${db.log[d].r} 错 ${db.log[d].w}`).join('；'):'还没有练习记录。'}</p><p>拍新卷子给 Claude 时，把学习报告一起贴过去，就能按最新情况调整题目。记录只存在这台设备的浏览器里，换设备前先备份。</p><div class=row><button class=go onclick="copyText(report(),this)">复制学习报告</button><button onclick="copyText('YQ1'+btoa(unescape(encodeURIComponent(JSON.stringify(db)))),this)">复制备份码</button><button onclick="$('imp').hidden=false">恢复备份</button></div><div id=imp hidden><textarea id=impt aria-label="备份码" placeholder="把备份码粘贴到这里，会覆盖这台设备上的记录"></textarea><button onclick="restore()">覆盖并恢复</button><p id=impm role=status></p></div></article>`}
+function report(){return `学习报告 ${ymd()}\n知识点（血量 0 为收服）：\n`+SID.map(s=>`- ${SK[s].topic}：剩 ${Math.max(0,FULL-lv(s))} 格，累计对 ${db.sk[s]?.r||0} 错 ${db.sk[s]?.w||0}`).join('\n')+`\n近 14 次练习：`+(Object.keys(db.log).sort().slice(-14).map(d=>`${d} 对${db.log[d].r}错${db.log[d].w}`).join('；')||'无')+`\n单词语法语文错题：`+(wrong().map(x=>`${x.q}（${x.a}）`).join('；')||'无')+`\n最近答错：`+(db.bad.slice(0,12).map(x=>`${x.q} 写成 ${x.mine}`).join('；')||'无')}
+async function copyText(t,b){const o=b.textContent;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}b.textContent='已复制';setTimeout(()=>b.textContent=o,1500)}
+function restore(){try{const v=$('impt').value.trim();if(!v.startsWith('YQ1'))throw 0;const o=JSON.parse(decodeURIComponent(escape(atob(v.slice(3)))));if(!Array.isArray(o.miss)||!Array.isArray(o.ok))throw 0;localStorage.setItem('winter5',JSON.stringify(o));location.reload()}catch(e){$('impm').textContent='备份码不完整，请重新复制。'}}
+
+</script><script src="poetry.js?v=1226"></script><script>PAPERS.some(p=>p.weak&&"#"+p.id===location.hash)?paper(location.hash.slice(1)):page(0)</script></html>
